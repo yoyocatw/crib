@@ -56,7 +56,7 @@ computer = Player("computer")
 print(f"{player_input} VS computer\n")
 
 
-while player_one.score <= 121 and computer.score <= 121:
+while player_one.score < 121 and computer.score < 121:
     crib = []
     deck = Deck()
     deck.shuffle()
@@ -70,11 +70,14 @@ while player_one.score <= 121 and computer.score <= 121:
     player_one.showHand()
 
     discard_card = input("\nPick 2 cards to discard (e.g. 2 5): ")
-    first_card, second_card = int(discard_card.split())
-
+    first_card, second_card = map(int, discard_card.split())
+    
     crib.append(player_one.hand[first_card - 1])
     crib.append(player_one.hand[second_card - 1])
 
-    player_one.hand.pop([first_card - 1])
-    player_one.hand.pop([second_card - 1])
+    player_one.hand.remove(player_one.hand[first_card - 1])
+    player_one.hand.remove(player_one.hand[second_card - 1])
+
+    player_one.showHand()
+    player_one.score += 121
 
